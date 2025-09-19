@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: exp8-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: exp8
+  template:
+    metadata:
+      labels:
+        app: exp8
+    spec:
+      containers:
+      - name: exp8-app
+        image: cjitscse/exp8-app:latest
+        ports:
+        - containerPort: 5000
